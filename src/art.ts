@@ -30,13 +30,10 @@ export type Piece = {
 };
 const database = new Dexie("Memora");
 database.version(1).stores({ photos: "id", works: "id" });
-database.version(2).stores({ boards: "id", tracks: "id" });
-export const boards = database.table<import("./board").Board>("boards");
-export const tracks = database.table<{ id: string; blob: Blob }>("tracks");
 export const photos = database.table<{ id: string; blob: Blob }>("photos");
 export const works = database.table<Piece>("works");
 export const transaction = (action: () => Promise<void>) =>
-  database.transaction("rw", photos, works, boards, tracks, action);
+  database.transaction("rw", photos, works, action);
 export function canvas(width: number, height: number) {
   const surface = document.createElement("canvas");
   surface.width = width;

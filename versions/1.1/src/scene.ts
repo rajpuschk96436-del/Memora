@@ -1,10 +1,10 @@
-import { canvas } from "./art";
+import { canvas, source, samples } from "./art";
 import type { Pin } from "./board";
 const urls = import.meta.glob("./room/*.jpg", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
-export const roomURL = urls["./room/room.jpg"];
+export const roomURL = urls["./room/room.jpg"] || "";
 export const photos = [
   "落日",
   "暮色钟楼",
@@ -189,7 +189,7 @@ function illustrated(index: number) {
         [10, 11, 12, 13, 14, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34].indexOf(
           index,
         )
-      ],
+      ] ?? labels[index].slice(0, 1),
       0,
       24,
     );
@@ -212,6 +212,32 @@ async function load() {
       sources[path.split("/").pop()!.split(".")[0]] = image;
     }),
   );
+  if (
+    ![
+      "room",
+      "first",
+      "second",
+      "third",
+      "sunset",
+      "tower",
+      "night",
+      "bay",
+      "cloud",
+      "coast",
+      "train",
+    ].every((name) => sources[name])
+  ) {
+    for (const [index, sample] of [4, 2, 7, 5, 6, 3, 8].entries()) {
+      const photo = await source(samples[sample].photo);
+      const image = canvas(512, 512);
+      image.getContext("2d")!.drawImage(photo, 0, 0, 512, 512);
+      photo.close();
+      stock.set("full" + index, image);
+      stock.set("shot" + index, image);
+    }
+    labels.forEach((_, index) => stock.set("st" + index, illustrated(index)));
+    return;
+  }
   const { room } = sources;
   stock.set("felt", clip(room, 518, 80, 298, 420));
   const shots = [

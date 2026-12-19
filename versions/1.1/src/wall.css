@@ -725,3 +725,31 @@ body:has(.studio) {
 .studio.night .adjust button {
   color: #fff1dc;
 }
+.studio .desk-hit.fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 17%;
+}
+.studio .desk-hit.fallback button {
+  background: var(--panel);
+  color: var(--fg);
+  height: auto;
+  align-self: center;
+  padding: 8px;
+}
+.studio .desk-hit.fallback button:before {
+  content: attr(title);
+}
+.studio .desk-hit.fallback button:after {
+  display: none;
+}
+.stage:has(.fallback) canvas {
+  clip-path: none;
+}
+.stage:has(.fallback) .side-light,
+.stage:has(.fallback) .sage-switch {
+  display: none;
+}

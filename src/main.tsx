@@ -48,7 +48,6 @@ import {
 } from "./art";
 import { type Options, draw, output, backup, restore } from "./files";
 import "./style.css";
-import Wall from "./Wall";
 
 const files = new Map<string, Blob>();
 const defaults: Options = {
@@ -308,23 +307,6 @@ function Choices({
   );
 }
 function App() {
-  const [wall, setWall] = useState<Piece[] | null>(
-    location.hash === "#wall" ? [] : null,
-  );
-  useEffect(() => {
-    function route() {
-      setWall((previous) =>
-        location.hash === "#wall" ? (previous ?? []) : null,
-      );
-    }
-    window.addEventListener("hashchange", route);
-    return () => window.removeEventListener("hashchange", route);
-  }, []);
-  function display(pieces: Piece[]) {
-    close();
-    setWall(pieces);
-    location.hash = "wall";
-  }
   const [light, setLight] = useState(localStorage.theme === "light");
   const [saved, setSaved] = useState<Piece[]>([]);
   const [demo, setDemo] = useState(localStorage.demo !== "off");
@@ -614,17 +596,7 @@ function App() {
       className={light ? "app light" : "app"}
       style={{ "--wash": items[0]?.color || "#986647" } as React.CSSProperties}
     >
-      {wall && (
-        <Wall
-          initial={wall}
-          saved={saved}
-          exit={() => {
-            setWall(null);
-            location.hash = "album";
-          }}
-        />
-      )}
-      <header hidden={!!wall}>
+      <header>
         <div className="wrap row">
           <div className="brand">
             <Images />
@@ -659,15 +631,12 @@ function App() {
           </div>
         </div>
       </header>
-      <main className="wrap" hidden={!!wall}>
+      <main className="wrap">
         <div className="row intro">
           <div>
-            <nav className="chapters">
-              <h1>{t("我的纪念册")}</h1>
-              <button className="wall-entry" onClick={() => display([])}>
-                {t("拾光墙")}
-              </button>
-            </nav>
+            <h1>
+              {t("我的纪念册")} <span>✦</span>
+            </h1>
             <div className="row stats">
               <MapPin />
               {
@@ -707,7 +676,6 @@ function App() {
             add={() => create(3)}
           />
         </div>
-
         <div className="row toolbar">
           <h2>{t("时光相册")}</h2>
           {!saved.length && demo && <small>{t("示例")}</small>}
@@ -784,6 +752,31 @@ function App() {
             {t("暂无作品，试试制作一张或调整筛选条件")}
           </p>
         )}
+        <footer className="credits">
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Sunrise_with_Mount_Fuji_-_March_2025.jpg"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Fuji · Romain Guy
+          </a>
+          {" · "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_autumn_night.jpg"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Kyoto · lumoplank
+          </a>
+          {" · "}
+          <a
+            href="https://creativecommons.org/publicdomain/zero/1.0/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC0 1.0
+          </a>
+        </footer>
       </main>
       <input
         hidden
@@ -1071,14 +1064,6 @@ function App() {
                   </button>
                 ) : (
                   <>
-                    <button
-                      className="primary"
-                      disabled={!draft.length}
-                      onClick={() => display(draft)}
-                    >
-                      <Images />
-                      {t("展示到拾光墙")}
-                    </button>
                     <button
                       disabled={!draft.length}
                       className="primary"

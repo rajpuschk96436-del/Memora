@@ -554,7 +554,11 @@ function Editor({
           className={"stage " + (board.sage ? "sage" : "")}
           style={
             board.room
-              ? { backgroundImage: "url(" + roomURL + ")" }
+              ? {
+                  backgroundImage: roomURL
+                    ? "url(" + roomURL + ")"
+                    : "linear-gradient(#efeee9 80%,#bd9e7d)",
+                }
               : { display: "contents" }
           }
         >
@@ -571,7 +575,10 @@ function Editor({
           {board.room && (
             <>
               {board.light && <div className="leaf-glow" />}
-              <div className="desk-hit" hidden={show}>
+              <div
+                className={roomURL ? "desk-hit" : "desk-hit fallback"}
+                hidden={show}
+              >
                 <button title={t("便签")} onClick={() => note()} />
                 <button title={t("装饰")} onClick={() => toggle("装饰")} />
                 <button title={t("音乐")} onClick={() => toggle("音乐")} />
