@@ -68,8 +68,8 @@ export const samples = [
   photo: ["sample-fuji", "sample-kyoto"][index] ?? "sample" + index,
   album: t(index > 5 ? "日常" : "旅行"),
   date: [
-    "2026-04-12",
-    "2026-04-09",
+    "2025-03-20",
+    "2025-11-25",
     "2026-03-28",
     "2025-08-21",
     "2025-08-12",
@@ -79,8 +79,8 @@ export const samples = [
     "2025-02-12",
   ][index],
   color: [
-    "#37596d",
-    "#91583a",
+    "#446d97",
+    "#923d27",
     "#718896",
     "#d6dbac",
     "#edb796",
@@ -91,8 +91,8 @@ export const samples = [
   ][index],
   note: t(
     [
-      "河口湖的逆富士",
-      "祇园夜色",
+      "富士山的晨曦",
+      "清水寺的秋夜",
       "外滩夜色",
       "Mountain air",
       "Golden hour",
@@ -106,7 +106,7 @@ export const samples = [
   film: false,
   zoom: 1,
   left: 50,
-  top: index === 1 ? 64 : 50,
+  top: [16, 12][index] ?? 50,
   created: 0,
 }));
 export async function source(id: string, local?: Blob) {

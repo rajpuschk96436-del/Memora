@@ -6,7 +6,7 @@
 
 ## 示例照片
 
-- [Fuji Kawaguchi 457](https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_457.JPG) · Marion & Christoph Aistleitner，缩小至 1800 像素宽。
-- [Streets of Gion 7708](https://commons.wikimedia.org/wiki/File:Streets_of_Gion,_Kyoto_-_Gion7708.jpg) · lumoplank。
+- [Sunrise with Mount Fuji – March 2025](https://commons.wikimedia.org/wiki/File:Sunrise_with_Mount_Fuji_-_March_2025.jpg) · Romain Guy，缩小至 1800 像素宽。
+- [Kiyomizu-dera autumn night](https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_autumn_night.jpg) · lumoplank，缩小至 1800 像素宽。
 
 两张照片均来自 Wikimedia Commons，采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 授权，按模板裁剪展示。其余示例为生成图。

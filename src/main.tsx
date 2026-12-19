@@ -754,15 +754,15 @@ function App() {
         )}
         <footer className="credits">
           <a
-            href="https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_457.JPG"
+            href="https://commons.wikimedia.org/wiki/File:Sunrise_with_Mount_Fuji_-_March_2025.jpg"
             target="_blank"
             rel="noreferrer"
           >
-            Fuji · Marion & Christoph Aistleitner
+            Fuji · Romain Guy
           </a>
           {" · "}
           <a
-            href="https://commons.wikimedia.org/wiki/File:Streets_of_Gion,_Kyoto_-_Gion7708.jpg"
+            href="https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_autumn_night.jpg"
             target="_blank"
             rel="noreferrer"
           >
