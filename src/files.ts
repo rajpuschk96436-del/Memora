@@ -1,7 +1,10 @@
 import { decorate } from "./paper";
 import { t } from "./locale";
 import JSZip from "jszip";
+import type { Board } from "./board";
 import {
+  boards,
+  tracks,
   type Piece,
   blobOf,
   canvas,
@@ -140,6 +143,9 @@ export async function output(
 export async function backup() {
   const archive = new JSZip();
   archive.file("memora.json", JSON.stringify(await works.toArray()));
+  archive.file("walls.json", JSON.stringify(await boards.toArray()));
+  for (const track of await tracks.toArray())
+    archive.file("music/" + track.id, track.blob);
   for (const record of await photos.toArray())
     archive.file(record.id, record.blob);
   download(await archive.generateAsync({ type: "blob" }), "Memora-backup.zip");
@@ -150,6 +156,29 @@ export async function restore(file: File) {
     await archive.file("memora.json")!.async("string"),
   );
   const records: { id: string; blob: Blob }[] = [];
+  const walls: Board[] = JSON.parse(
+    (await archive.file("walls.json")?.async("string")) ?? "[]",
+  );
+  const music: { id: string; blob: Blob }[] = [];
+  for (const wall of walls) {
+    if (
+      typeof wall.title !== "string" ||
+      typeof wall.id !== "string" ||
+      !Array.isArray(wall.pins) ||
+      wall.pins.some(
+        (pin) =>
+          typeof pin.id !== "string" ||
+          ![pin.x, pin.y, pin.angle, pin.width].every(Number.isFinite) ||
+          pin.width <= 0 ||
+          pin.width > 1440 ||
+          typeof (pin.note ?? "") !== "string" ||
+          typeof (pin.work ?? "") !== "string",
+      )
+    )
+      throw Error("Invalid wall");
+    const track = archive.file("music/" + wall.id);
+    if (track) music.push({ id: wall.id, blob: await track.async("blob") });
+  }
   for (const item of items) {
     if (
       !Number.isInteger(item.kind) ||
@@ -176,5 +205,8 @@ export async function restore(file: File) {
   await transaction(async () => {
     await photos.bulkPut(records);
     await works.bulkPut(items);
+    await boards.bulkPut(walls);
+    await tracks.bulkDelete(walls.map((wall) => wall.id));
+    await tracks.bulkPut(music);
   });
 }

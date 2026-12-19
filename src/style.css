@@ -1,13 +1,5 @@
 @import "tailwindcss";
-.credits {
-  margin-top: 3rem;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-}
-.credits a:hover {
-  text-decoration: underline;
-}
+
 body {
   margin: 0;
   background: #171513;
